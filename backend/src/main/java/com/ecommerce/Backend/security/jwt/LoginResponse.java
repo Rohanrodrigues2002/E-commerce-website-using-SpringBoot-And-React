@@ -1,4 +1,4 @@
-package com.ecommerce.Backend.Security.jwt;
+package com.ecommerce.Backend.security.jwt;
 
 import java.util.List;
 

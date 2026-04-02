@@ -1,14 +1,12 @@
-package com.ecommerce.Backend.Security.jwt;
+package com.ecommerce.Backend.security.request;
 
-import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.validation.constraints.NotBlank;
 
-@Getter
-@Setter
-public class LoginRequest {
+public class loginRequest {
+    @NotBlank
     private String username;
 
+    @NotBlank
     private String password;
 
     public String getUsername() {

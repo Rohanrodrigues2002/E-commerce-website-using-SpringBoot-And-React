@@ -1,4 +1,4 @@
-package com.ecommerce.Backend.config;
+package com.ecommerce.Backend.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -7,9 +7,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class ApiResponse {
-    private String message;;
-    private Integer Status;
-
-
+public class CartItemDTO {
+    private Long productId;
+    private Integer quantity;
 }

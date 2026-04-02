@@ -1,4 +1,4 @@
-package com.ecommerce.Backend.Security.jwt;
+package com.ecommerce.Backend.security.jwt;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
