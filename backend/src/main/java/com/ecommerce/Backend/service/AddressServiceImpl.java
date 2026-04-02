@@ -1,16 +1,15 @@
 package com.ecommerce.Backend.service;
 
-
 import com.ecommerce.Backend.dto.AddressDTO;
 import com.ecommerce.Backend.exeption.ResourceNotFoundException;
 import com.ecommerce.Backend.model.Address;
 import com.ecommerce.Backend.model.User;
 import com.ecommerce.Backend.repository.AddressRepository;
 import com.ecommerce.Backend.repository.UserRepository;
+import lombok.SneakyThrows;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
@@ -44,6 +43,7 @@ public class AddressServiceImpl implements AddressService{
     }
 
     @Override
+    @SneakyThrows
     public AddressDTO getAddressesById(Long addressId) {
         Address address = addressRepository.findById(addressId)
                 .orElseThrow(() -> new ResourceNotFoundException("Address", "addressId", String.valueOf(addressId)));
@@ -59,6 +59,7 @@ public class AddressServiceImpl implements AddressService{
     }
 
     @Override
+    @SneakyThrows
     public AddressDTO updateAddress(Long addressId, AddressDTO addressDTO) {
         Address addressFromDatabase = addressRepository.findById(addressId)
                 .orElseThrow(() -> new ResourceNotFoundException("Address", "addressId", String.valueOf(addressId)));
@@ -81,6 +82,7 @@ public class AddressServiceImpl implements AddressService{
     }
 
     @Override
+    @SneakyThrows
     public String deleteAddress(Long addressId) {
         Address addressFromDatabase = addressRepository.findById(addressId)
                 .orElseThrow(() -> new ResourceNotFoundException("Address", "addressId", String.valueOf(addressId)));
@@ -88,7 +90,6 @@ public class AddressServiceImpl implements AddressService{
         User user = addressFromDatabase.getUser();
         user.getAddresses().removeIf(address -> address.getAddressId().equals(addressId));
         userRepository.save(user);
-
         addressRepository.delete(addressFromDatabase);
 
         return "Address deleted successfully with addressId: " + addressId;
