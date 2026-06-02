@@ -2,20 +2,27 @@ package com.ecommerce.Backend.service;
 
 import com.ecommerce.Backend.dto.ProductReqDTO;
 import com.ecommerce.Backend.dto.ProductResDTO;
+import lombok.SneakyThrows;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+
 public interface ProductService {
-    ProductReqDTO UpdateProduct(ProductReqDTO productReqDTO, Long productId);
-    ProductReqDTO addProduct(ProductReqDTO productReqDTO, Long categoryId);
+    ProductReqDTO addProduct(Long categoryId, ProductReqDTO product);
 
-    ProductResDTO getAllProducts(Integer pageNumber, Integer pageSize, String sortBy, String sortDir);
+    ProductResDTO getAllProducts(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder, String keyword, String category);
 
-    ProductResDTO getProductsByCategory(Long categoryId, Integer pageNumber, Integer pageSize, String sortBy, String sortDir);
+    ProductResDTO searchByCategory(Long categoryId, Integer pageNumber, Integer pageSize, String sortBy, String sortOrder);
 
-    ProductResDTO getProductsByKeyword(String keyword, Integer pageNumber, Integer pageSize, String sortBy, String sortDir);
+    ProductResDTO searchProductByKeyword(String keyword, Integer pageNumber, Integer pageSize, String sortBy, String sortOrder);
 
-    ProductReqDTO deleteById(Long productId);
+    ProductReqDTO updateProduct(Long productId, ProductReqDTO product);
 
-    ProductReqDTO updateProductImage(Long productId, MultipartFile image);
+    ProductReqDTO deleteProduct(Long productId);
 
+    ProductReqDTO updateProductImage(Long productId, MultipartFile image) throws IOException;
+
+    ProductResDTO getAllProductsForAdmin(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder);
+
+    ProductResDTO getAllProductsForSeller(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder);
 }

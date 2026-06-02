@@ -2,7 +2,7 @@ package com.ecommerce.Backend.security.request;
 
 import jakarta.validation.constraints.NotBlank;
 
-public class loginRequest {
+public class LoginRequest {
     @NotBlank
     private String username;
 

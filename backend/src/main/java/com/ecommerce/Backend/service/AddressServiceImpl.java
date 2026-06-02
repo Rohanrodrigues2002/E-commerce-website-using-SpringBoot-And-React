@@ -65,7 +65,7 @@ public class AddressServiceImpl implements AddressService{
                 .orElseThrow(() -> new ResourceNotFoundException("Address", "addressId", String.valueOf(addressId)));
 
         addressFromDatabase.setCity(addressDTO.getCity());
-        addressFromDatabase.setPincode(addressDTO.getPincode());
+        addressFromDatabase.setPincode(addressDTO.getPinCode());
         addressFromDatabase.setState(addressDTO.getState());
         addressFromDatabase.setCountry(addressDTO.getCountry());
         addressFromDatabase.setStreet(addressDTO.getStreet());

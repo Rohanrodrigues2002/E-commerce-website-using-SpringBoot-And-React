@@ -8,6 +8,7 @@ import com.ecommerce.Backend.model.Role;
 import com.ecommerce.Backend.model.User;
 import com.ecommerce.Backend.repository.RoleRepository;
 import com.ecommerce.Backend.repository.UserRepository;
+
 import com.ecommerce.Backend.security.jwt.JwtUtils;
 import com.ecommerce.Backend.security.jwt.LoginRequest;
 import com.ecommerce.Backend.security.request.SignupRequest;
@@ -78,7 +79,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public ResponseEntity<MessageResponse> register(SignupRequest signUpRequest) {
-        if (userRepository.existsByUserName(signUpRequest.getUsername())) {
+        if (userRepository.existsByUsername(signUpRequest.getUsername())) {
             return ResponseEntity.badRequest().body(new MessageResponse("Error: Username is already taken!"));
         }
 
@@ -135,7 +136,7 @@ public class AuthServiceImpl implements AuthService {
                 .collect(Collectors.toList());
 
         return new UserInfoResponse(userDetails.getId(),
-                roles, userDetails.getUsername());
+                userDetails.getUsername(), roles);
     }
 
     @Override
