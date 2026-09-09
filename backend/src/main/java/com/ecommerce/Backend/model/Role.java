@@ -8,7 +8,7 @@ import lombok.ToString;
 @Entity
 @NoArgsConstructor
 @Data
-@Table(name="roles")
+@Table(name = "roles")
 public class Role {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,7 +17,7 @@ public class Role {
 
     @ToString.Exclude
     @Enumerated(EnumType.STRING)
-    @Column(length = 20,name="role_name")
+    @Column(length = 20, name = "role_name")
     private AppRole roleName;
 
     public Role(AppRole roleName) {
